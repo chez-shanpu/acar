@@ -80,6 +80,10 @@ func constructEncapRule(si *api.SRInfo) *netlink.SEG6Encap {
 }
 
 func validateSRInfo(si *api.SRInfo) error {
+	if len(si.SidList) == 0 {
+		return errors.New("sid list is empty")
+	}
+
 	srcIPv6Flag, err := isIPV6(si.SrcAddr)
 	if err != nil {
 		return errors.New("src address is wrong format")
